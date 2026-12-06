@@ -19,11 +19,15 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 import static io.github.akashiikun.mavapi.impl.init.ModEntityDataSerializers.AXOLOTL_VARIANT;
+*///?}
+//? if neoforge && >=26.3 {
+/*import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
+*///?} else if neoforge {
+/*import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 *///?}
 
 import java.lang.invoke.MethodHandles;
@@ -54,13 +58,20 @@ public class MavApiInit {
 		//?}
 	}
 
-	//? if neoforge {
+	//? if neoforge && >=26.3 {
+	/*@SubscribeEvent
+	public void event(NewDatapackRegistryEvent event) {
+		event.worldRegistry(MavApiRegistries.AXOLOTL_VARIANT, AxolotlVariant.DIRECT_CODEC, AxolotlVariant.NETWORK_CODEC);
+	}
+	*///?} else if neoforge {
 	/*@SubscribeEvent
 	public void event(DataPackRegistryEvent.NewRegistry event) {
 		event.dataPackRegistry(MavApiRegistries.AXOLOTL_VARIANT, AxolotlVariant.DIRECT_CODEC, AxolotlVariant.NETWORK_CODEC);
 	}
+	*///?}
 
-	@SubscribeEvent
+	//? if neoforge {
+	/*@SubscribeEvent
 	public void event(RegisterEvent event) {
 		event.register(NeoForgeRegistries.Keys.ENTITY_DATA_SERIALIZERS, Identifier.parse("mavapi:axolotl_variant"), () -> AXOLOTL_VARIANT);
 		event.register(Registries.DATA_COMPONENT_TYPE, Identifier.parse("mavapi:axolotl/variant"), () -> MavApiDataComponents.AXOLOTL_VARIANT = DataComponentType.<Holder<AxolotlVariant>>builder().persistent(AxolotlVariant.CODEC).networkSynchronized(AxolotlVariant.STREAM_CODEC).build());
